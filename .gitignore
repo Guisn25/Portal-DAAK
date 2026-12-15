@@ -25,3 +25,7 @@ logs/
 tmp/
 temp/
 
+# Local certificates
+apps/backend/certs/
+*.crt
+*.pem
