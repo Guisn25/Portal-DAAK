@@ -1,0 +1,30 @@
+{
+  "name": "portal-daak",
+  "private": true,
+  "workspaces": [
+    "apps/frontend",
+    "apps/backend"
+  ],
+  "scripts": {
+    "dev:frontend": "npm run dev --workspace=apps/frontend",
+    "dev:backend": "npm run dev --workspace=apps/backend"
+  },
+  "version": "1.0.0",
+  "description": "Portal de Informações do DAAK",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Guisn25/Portal-DAAK.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Guisn25/Portal-DAAK/issues"
+  },
+  "homepage": "https://github.com/Guisn25/Portal-DAAK#readme"
+}
