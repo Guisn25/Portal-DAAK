@@ -1,4 +1,4 @@
-# Portal de Informações do Diretório Acadêmico
+# Portal de Informações do DAAK
 
 ## Organização do repositório e do desenvolvimento
 
