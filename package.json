@@ -5,6 +5,9 @@
     "apps/frontend",
     "apps/backend"
   ],
+  "engines": {
+    "node": ">=26 <27"
+  },
   "scripts": {
     "dev:frontend": "npm run dev --workspace=apps/frontend",
     "dev:backend": "npm run dev --workspace=apps/backend"
@@ -26,5 +29,10 @@
   "bugs": {
     "url": "https://github.com/Guisn25/Portal-DAAK/issues"
   },
-  "homepage": "https://github.com/Guisn25/Portal-DAAK#readme"
+  "homepage": "https://github.com/Guisn25/Portal-DAAK#readme",
+  "allowScripts": {
+    "esbuild@0.18.20": true,
+    "esbuild@0.25.12": true,
+    "esbuild@0.28.2": true
+  }
 }
