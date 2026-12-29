@@ -1,18 +1,21 @@
-import { db, pool } from './index.js'
-import { drizzleTest } from './schema.js'
+
+import { db, pool } from './index.js';
+import { dockerTest } from './schema.js';
 
 async function main() {
   try {
     const result = await db
-      .insert(drizzleTest)
+      .insert(dockerTest)
       .values({
-        message: 'Primeiro teste do Portal DAAK!',
+        message: 'Primeiro teste do Docker!',
       })
       .returning()
 
     console.log('Registro criado:', result)
 
-    const records = await db.select().from(drizzleTest)
+    const records = await db
+      .select()
+      .from(dockerTest);
 
     console.log('Registros encontrados:', records)
   } catch (error) {
