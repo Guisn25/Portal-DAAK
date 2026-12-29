@@ -9,22 +9,21 @@ async function main() {
       .values({
         message: 'Primeiro teste do Docker!',
       })
-      .returning();
+      .returning()
 
-    console.log('Registro criado:', result);
+    console.log('Registro criado:', result)
 
     const records = await db
       .select()
       .from(dockerTest);
 
-    console.log('Registros encontrados:', records);
+    console.log('Registros encontrados:', records)
   } catch (error) {
-    console.error('Erro ao testar o banco:', error);
-    process.exitCode = 1;
+    console.error('Erro ao testar o banco:', error)
+    process.exitCode = 1
   } finally {
-    await pool.end();
+    await pool.end()
   }
 }
 
-main();
-
+main()

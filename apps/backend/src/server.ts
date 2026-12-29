@@ -1,9 +1,9 @@
-import express from 'express';
+import express from 'express'
 
-const app = express();
-const PORT = Number(process.env.PORT ?? 3000);
+const app = express()
+const PORT = Number(process.env.PORT ?? 3000)
 
-app.use(express.json());
+app.use(express.json())
 
 app.get('/api/v1/health', (_req, res) => {
   res.status(200).json({
