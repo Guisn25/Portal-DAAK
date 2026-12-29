@@ -1,6 +1,5 @@
-
-import { db, pool } from './index.js';
-import { drizzleTest } from './schema.js';
+import { db, pool } from './index.js'
+import { drizzleTest } from './schema.js'
 
 async function main() {
   try {
@@ -9,22 +8,19 @@ async function main() {
       .values({
         message: 'Primeiro teste do Portal DAAK!',
       })
-      .returning();
+      .returning()
 
-    console.log('Registro criado:', result);
+    console.log('Registro criado:', result)
 
-    const records = await db
-      .select()
-      .from(drizzleTest);
+    const records = await db.select().from(drizzleTest)
 
-    console.log('Registros encontrados:', records);
+    console.log('Registros encontrados:', records)
   } catch (error) {
-    console.error('Erro ao testar o banco:', error);
-    process.exitCode = 1;
+    console.error('Erro ao testar o banco:', error)
+    process.exitCode = 1
   } finally {
-    await pool.end();
+    await pool.end()
   }
 }
 
-main();
-
+main()

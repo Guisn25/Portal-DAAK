@@ -1,54 +1,52 @@
+import dotenv from 'dotenv'
+import { Pool } from 'pg'
 
-import dotenv from 'dotenv';
-import { Pool } from 'pg';
+dotenv.config({ path: '../../.env' })
 
-dotenv.config({ path: '../../.env' });
-
-const connectionString = process.env.DATABASE_DIRECT;
+const connectionString = process.env.DATABASE_DIRECT
 
 if (!connectionString) {
-  throw new Error('DATABASE_POOL não configurada.');
+  throw new Error('DATABASE_POOL não configurada.')
 }
 
 const pool = new Pool({
   connectionString,
-});
+})
 
 async function main() {
   try {
-    console.log('Tentando conectar ao PostgreSQL...');
+    console.log('Tentando conectar ao PostgreSQL...')
 
     const result = await pool.query(`
       SELECT
         current_database() AS database,
         current_user AS user,
         NOW() AS server_time
-    `);
+    `)
 
-    console.log('Conexão estabelecida!');
-    console.log(result.rows[0]);
+    console.log('Conexão estabelecida!')
+    console.log(result.rows[0])
   } catch (error) {
-    console.error('Falha na conexão:');
+    console.error('Falha na conexão:')
 
     if (error instanceof Error) {
-      console.error('Mensagem:', error.message);
+      console.error('Mensagem:', error.message)
 
       const pgError = error as Error & {
-        code?: string;
-        detail?: string;
-        hint?: string;
-      };
+        code?: string
+        detail?: string
+        hint?: string
+      }
 
-      console.error('Código:', pgError.code);
-      console.error('Detalhes:', pgError.detail);
-      console.error('Dica:', pgError.hint);
+      console.error('Código:', pgError.code)
+      console.error('Detalhes:', pgError.detail)
+      console.error('Dica:', pgError.hint)
     }
 
-    process.exitCode = 1;
+    process.exitCode = 1
   } finally {
-    await pool.end();
+    await pool.end()
   }
 }
 
-main();
-
+main()
