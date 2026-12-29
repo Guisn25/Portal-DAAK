@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate project
+    runs-on:  ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4  
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache:  npm
+      
+      - name: Install dependencies
+        run:  npm ci
+
+      - name: TypeScript - Backend
+        run:  npm run typecheck --workspace=apps/backend
+
+      - name: ESLint - Frontend
+        run:  npm run lint --workspace=apps/frontend
+
+      - name: ESLint - Backend
+        run:  npm run lint --workspace=apps/backend
+
+      - name: Build - Frontend
+        run:  npm run build --workspace=apps/frontend
+
+      - name: Build - Backend
+        run:  npm run build --workspace=apps/backend
