@@ -1,3 +1,12 @@
+<!--
+Use um título curto e descritivo que represente a alteração.
+Evite títulos genéricos como "Atualizações", "Correções" ou "Mudanças".
+Exemplos:
+- Adiciona recuperação de senha
+- Corrige validação da data de publicação
+- Atualiza documentação de instalação
+-->
+
 ## Objetivo
 
 Descreva o problema ou a necessidade que motivou esta alteração.
