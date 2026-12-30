@@ -1,0 +1,38 @@
+changelog:
+  categories:
+    - title: "New features"
+      labels:
+        - "feature"
+        - "enhancement"
+    
+    - title: "Bug fixes"
+      labels:
+        - "bug"
+        - "fix"
+
+    - title: "Refactoring and improvements"
+      labels:
+        - "refactor"
+        - "improvement"
+
+    - title: "Documentation"
+      labels:
+        - "docuemntation"
+        - "docs"
+
+    - title: "Tests"
+      labels:
+        - "test"
+
+    - title: "Dependencies"
+      labels:
+        - "dependencies"
+
+    - title: "Maintenance"
+      labels:
+        - "maintenance"
+        - "chore"
+
+  exclude:
+    labels:
+      - "skip-changelog"
