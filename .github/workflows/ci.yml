@@ -4,35 +4,52 @@ on:
   pull_request:
     branches:
       - main
+      - dev
+      - 'release/**'
   push:
     branches:
       - main
+      - dev
 
 permissions:
   contents: read
 
 jobs:
-  validate:
+  Integration:
+    name: Integrate services
+    runs-on: ubuntu-latest
+
+    services:
+        postgres:
+          image: postgres:17-alpine
+          env:
+            POSTGRES_USER: portal_test
+            POSTGRES_PASSWORD: portal_test_password
+            POSTGRES_DB: portal_daak_test
+          ports:
+            - 5432:5432
+          options: >-
+            --health-cmd "pg_isready -U portal_test -d portal_daak_test"
+            --health-interval 5s
+            --health-timeout 5s
+            --health-retries 10
+    env:
+      DATABASE_URL: postgres://portal_test:portal_test_password@localhost:5432/portal_daak_test
+  
+    steps:
+      - name: Checkout repository
+        uses: actions@checkout@v4
+
+      - name: Install dependencies
+        run: npm ci
+  
+      - name: Apply migrations
+        run: npm run db:migrate --workspace=apps/backend
+
+  Validation:
     name: Validate project
     runs-on:  ubuntu-latest
       
-    services:
-      postgres:
-        image: postgres:17-alpine
-        env:
-          POSTGRES_USER: portal_test
-          POSTGRES_PASSWORD: portal_test_password
-          POSTGRES_DB: portal_daak_test
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd "pg_isready -U portal_test -d portal_daak_test"
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 10
-    env:
-      DATABASE_URL: postgres://portal_test:portal_test_password@localhost:5432/portal_daak_test
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4  
@@ -42,12 +59,10 @@ jobs:
         with:
           node-version: 26
           cache:  npm
+          cache-dependency-path: './package-lock.json'
       
       - name: Install dependencies
         run:  npm ci
-
-      - name: Apply database migrations
-        run: npm run db:migrate --workspace=apps/backend
 
       - name: TypeScript - Backend
         run:  npm run typecheck --workspace=apps/backend
@@ -63,3 +78,22 @@ jobs:
 
       - name: Build - Backend
         run:  npm run build --workspace=apps/backend
+
+  Formatting:
+    name: Format-check project
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache:  npm
+          cache-dependency-path: './package-lock.json'
+
+      - name: Install dependencies
+        run:  npm ci
+
