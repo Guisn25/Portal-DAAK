@@ -1,8 +1,6 @@
 name-template: 'v$RESOLVED_VERSION'
 tag-template: 'v$RESOLVED_VERSION'
 
-commitish: 'release/**'
-
 filter-by-commitish: false
 
 categories:
@@ -35,7 +33,7 @@ categories:
   - title: 'Outras alterações'
 
 template: |
-  # $NEXT_MAJOR_VERSION.$NEXT_MINOR_VERSION.$NEXT_PATCH_VERSION
+  # $RESOLVED_TAG
   
   $CHANGES
 
