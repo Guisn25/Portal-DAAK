@@ -7,25 +7,30 @@ filter-by-commitish: false
 
 categories:
   - title:  'Novas funcionalidades'
-    labels:
-      - feature
+    when:
+      labels:
+        - feature
 
   - title: 'Correções'
-    labels:
-      - bugfix
+    when:
+      labels:
+        - bugfix
 
   - title:  'Manutenção'
-    labels: 
-      - maintenance
-      - dependencies
+    when:
+      labels: 
+        - maintenance
+        - dependencies
 
   - title: 'Mudanças incompatíveis'
-    labels:
-      - breaking-change
+    when:
+      labels:
+        - breaking-change
 
   - type: 'pre-exclude'
-    labels:
-      - skip-changelog
+    when:
+      labels:
+        - skip-changelog
 
   - title: 'Outras alterações'
 
@@ -35,4 +40,4 @@ template: |
   $CHANGES
 
   ---
-  Veja o [histórico completo](https://github.com/Guisn25/Portal-DAAK/comapare/$PREVIOUS_TAG...$RESOLVED_VERSION).
+  Veja o [histórico completo](https://github.com/Guisn25/Portal-DAAK/compare/$PREVIOUS_TAG...$RESOLVED_VERSION).
