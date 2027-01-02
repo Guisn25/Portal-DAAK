@@ -1,3 +1,6 @@
+
+
+#Talvez obsoleto
 changelog:
   categories:
     - title: "New features"
@@ -17,7 +20,7 @@ changelog:
 
     - title: "Documentation"
       labels:
-        - "docuemntation"
+        - "documentation"
         - "docs"
 
     - title: "Tests"

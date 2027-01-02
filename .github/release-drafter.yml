@@ -1,0 +1,38 @@
+name-template: 'v$RESOLVED_VERSION'
+tag-template: 'v$RESOLVED_VERSION'
+
+commitish: 'release/**'
+
+filter-by-commitish: false
+
+categories:
+  - title:  'Novas funcionalidades'
+    labels:
+      - feature
+
+  - title: 'Correções'
+    labels:
+      - bugfix
+
+  - title:  'Manutenção'
+    labels: 
+      - maintenance
+      - dependencies
+
+  - title: 'Mudanças incompatíveis'
+    labels:
+      - breaking-change
+
+  - type: 'pre-exclude'
+    labels:
+      - skip-changelog
+
+  - title: 'Outras alterações'
+
+template: |
+  # $NEXT_MAJOR_VERSION.$NEXT_MINOR_VERSION.$NEXT_PATCH_VERSION
+  
+  $CHANGES
+
+  ---
+  Veja o [histórico completo](https://github.com/Guisn25/Portal-DAAK/comapare/$PREVIOUS_TAG...$RESOLVED_VERSION).
