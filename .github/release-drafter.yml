@@ -40,4 +40,4 @@ template: |
   $CHANGES
 
   ---
-  Veja o [histórico completo](https://github.com/Guisn25/Portal-DAAK/compare/$PREVIOUS_TAG...$RESOLVED_VERSION).
+  Veja o [histórico completo](https://github.com/Guisn25/Portal-DAAK/compare/$PREVIOUS_TAG...$RESOLVED_TAG).
